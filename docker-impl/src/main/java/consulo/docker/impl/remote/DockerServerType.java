@@ -33,11 +33,9 @@ import consulo.remoteServer.configuration.deployment.DeploymentSource;
 import consulo.remoteServer.configuration.deployment.DummyDeploymentConfiguration;
 import consulo.remoteServer.runtime.ServerConnector;
 import consulo.remoteServer.runtime.ServerTaskExecutor;
-import consulo.ui.Component;
-import consulo.ui.Label;
 import consulo.ui.TextBox;
 import consulo.ui.annotation.RequiredUIAccess;
-import consulo.ui.layout.VerticalLayout;
+import consulo.ui.util.FormBuilder;
 import org.jspecify.annotations.Nullable;
 
 import java.util.Collections;
@@ -67,17 +65,12 @@ public class DockerServerType extends ServerType<DockerServerConfiguration> {
             private TextBox myCertPathField;
 
             @RequiredUIAccess
-            @Nullable
             @Override
-            public Component createUIComponent(Disposable uiDisposable) {
-                VerticalLayout layout = VerticalLayout.create();
-                layout.add(Label.create(DockerLocalize.dockerHostLabel()));
+            public void fillForm(FormBuilder form, Disposable parentDisposable) {
                 myDockerHostField = TextBox.create(configuration.getDockerHost());
-                layout.add(myDockerHostField);
-                layout.add(Label.create(DockerLocalize.certificatesPathLabel()));
+                form.addLabeled(DockerLocalize.dockerHostLabel(), myDockerHostField);
                 myCertPathField = TextBox.create(configuration.getCertPath());
-                layout.add(myCertPathField);
-                return layout;
+                form.addLabeled(DockerLocalize.certificatesPathLabel(), myCertPathField);
             }
 
             @RequiredUIAccess
